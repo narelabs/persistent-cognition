@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "persistent-cognition"
+version = "2.0.0"
+description = "Persistent memory system for AI agents - makes AI 10x more useful"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Narelabs", email = "hello@narelabs.com"}]
+keywords = ["ai", "memory", "agents", "semantic-search", "mcp", "llm", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://narelabs.com"
+Documentation = "https://github.com/narelabs/persistent-cognition/tree/main/docs"
+Repository = "https://github.com/narelabs/persistent-cognition"
+Issues = "https://github.com/narelabs/persistent-cognition/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+semantic = ["sentence-transformers>=2.7", "numpy>=1.26"]
+fast = ["numpy>=1.26"]
+all = ["sentence-transformers>=2.7", "numpy>=1.26"]
+
+[project.scripts]
+persistent-cognition = "persistent_cognition.cli:main"
+persistent-cognition-mcp = "persistent_cognition.mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["persistent_cognition"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
